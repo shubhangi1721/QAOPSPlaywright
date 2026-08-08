@@ -35,7 +35,7 @@ test("HandleChildWindow", async ({ browser }) => {
   await console.log(textlink);
 });
 
-test.only("e2e", async ({ page }) => {
+test("e2e", async ({ page }) => {
   await page.goto("https://rahulshettyacademy.com/client/#/auth/login");
   await page.locator("#userEmail").fill("pashubhangi@gmail.com");
   await page.locator("#userPassword").fill("Nanda@232");
@@ -46,5 +46,5 @@ test.only("e2e", async ({ page }) => {
   console.log(titles);
 
   const count = listProducts.count();
-  console.log(count);
+  console.log(count); //execute all 3 Tests
 });

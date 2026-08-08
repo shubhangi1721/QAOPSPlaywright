@@ -1,6 +1,7 @@
 // @ts-check
 import { test, expect } from "@playwright/test";
 import { promises } from "node:dns";
+import { title } from "node:process";
 
 test("first TC", async ({ page }) => {
   await page.goto("https://rahulshettyacademy.com/loginpagePractise/");
@@ -18,7 +19,7 @@ test("first TC", async ({ page }) => {
   await expect(blinktext).toHaveAttribute("class", "blinkingText");
 });
 
-test.only("HandleChildWindow", async ({ browser }) => {
+test("HandleChildWindow", async ({ browser }) => {
   const context = await browser.newContext();
   const page = await context.newPage();
 
@@ -30,6 +31,20 @@ test.only("HandleChildWindow", async ({ browser }) => {
     link.click(),
   ]);
 
-  const text = await newPage.locator("[class*='red']").textContent();
-  await console.log(text);
+  const textlink = await newPage.locator("[class*='red']").textContent();
+  await console.log(textlink);
+});
+
+test.only("e2e", async ({ page }) => {
+  await page.goto("https://rahulshettyacademy.com/client/#/auth/login");
+  await page.locator("#userEmail").fill("pashubhangi@gmail.com");
+  await page.locator("#userPassword").fill("Nanda@232");
+  await page.locator("login").click();
+
+  const listProducts = await page.locator("div.card-body");
+  const titles = await page.locator("div.card-body b").allTextContents();
+  console.log(titles);
+
+  const count = listProducts.count();
+  console.log(count);
 });
